@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sublimation Design Specs — Quick Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf6f2;
+      --blush: #ecddd3;
+      --rose: #d9bfaf;
+      --taupe: #b89880;
+      --warm: #8c6a52;
+      --dark: #3b2d26;
+      --accent-green: #6a8c6f;
+      --accent-red: #b85c5c;
+      --accent-blue: #5c7eb8;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem 1.5rem;
+      border-bottom: 2px solid var(--blush);
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--warm);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: var(--taupe);
+      font-weight: 300;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-left: 0.4rem;
+    }
+
+    .badge-rgb { background: #e8f4f8; color: var(--accent-blue); }
+    .badge-300 { background: #f4f0e8; color: var(--warm); }
+    .badge-png { background: #e8f4ec; color: var(--accent-green); }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--warm);
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--blush);
+    }
+
+    .section { margin-bottom: 3rem; }
+
+    .global-rules {
+      background: var(--blush);
+      border-left: 4px solid var(--warm);
+      padding: 1rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      align-items: center;
+    }
+
+    .global-rules strong {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .spec-card {
+      background: #fff;
+      border: 1px solid var(--blush);
+      border-radius: 10px;
+      padding: 1.2rem 1.3rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .spec-card:hover {
+      box-shadow: 0 4px 16px rgba(140, 106, 82, 0.12);
+    }
+
+    .spec-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--cream);
+    }
+
+    .spec-row:last-child { border-bottom: none; }
+
+    .spec-label { color: var(--taupe); }
+    .spec-value { font-weight: 500; color: var(--dark); }
+
+    .canva-size {
+      margin-top: 0.7rem;
+      padding: 0.4rem 0.6rem;
+      background: var(--cream);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--warm);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .workflow {
+      counter-reset: steps;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .workflow-step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--blush);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+
+    .step-num {
+      counter-increment: steps;
+      width: 2rem;
+      height: 2rem;
+      min-width: 2rem;
+      border-radius: 50%;
+      background: var(--warm);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .step-num::before { content: counter(steps); }
+
+    .step-body h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .step-body p {
+      font-size: 0.85rem;
+      color: var(--taupe);
+    }
+
+    .warning-box {
+      background: #fff8f0;
+      border: 1px solid #e8c89a;
+      border-left: 4px solid #c87941;
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .warning-box h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #c87941;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .warning-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.88rem;
+      color: var(--dark);
+    }
+
+    .warning-box ul li { margin-bottom: 0.25rem; }
+
+    .multiplier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .multiplier-table th {
+      background: var(--warm);
+      color: #fff;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .multiplier-table td {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--blush);
+    }
+
+    .multiplier-table tr:last-child td { border-bottom: none; }
+    .multiplier-table tr:nth-child(even) td { background: #fdf9f6; }
+
+    .highlight { font-weight: 600; color: var(--accent-green); }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: var(--taupe);
+      border-top: 1px solid var(--blush);
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sublimation Design Specs</h1>
+    <p>Quick reference for Etsy PNG digital downloads &mdash; Mugs, Tumblers &amp; Apparel</p>
+    <p style="margin-top: 0.5rem;">
+      <span class="badge badge-rgb">RGB Color Mode</span>
+      <span class="badge badge-300">300 DPI</span>
+      <span class="badge badge-png">PNG Transparent BG</span>
+    </p>
+  </header>
+
+  <div class="container">
+
+    <!-- Global Rules -->
+    <div class="global-rules">
+      <strong>All designs must use:</strong>
+      <span>Color Mode: <strong>RGB</strong> (not CMYK)</span>
+      <span>Resolution: <strong>300 DPI</strong></span>
+      <span>Format: <strong>PNG with transparent background</strong></span>
+      <span>Canva export: <em>PNG &rarr; check "Transparent background"</em></span>
+    </div>
+
+    <!-- Freepik License Warning -->
+    <div class="warning-box">
+      <h3>Freepik License Reminder</h3>
+      <ul>
+        <li><strong>Allowed:</strong> Use Freepik elements as layers in your own composed design — sell the final PNG.</li>
+        <li><strong>Not allowed:</strong> Download a Freepik asset and list it directly as an Etsy digital download.</li>
+        <li><strong>Rule of thumb:</strong> Your design should combine at least 3+ elements with custom text/palette. The Freepik asset should not be the entire product.</li>
+        <li>Verify current terms at freepik.com &rarr; Content License Agreement &rarr; "Resale and Distribution."</li>
+      </ul>
+    </div>
+
+    <!-- Drinkware Specs -->
+    <div class="section">
+      <h2 class="section-title">Drinkware — Mug &amp; Tumbler Wraps</h2>
+      <div class="spec-grid">
+
+        <div class="spec-card">
+          <h3>11oz Coffee Mug</h3>
+          <div class="spec-row"><span class="spec-label">Width</span><span class="spec-value">8.5"</span></div>
+          <div class="spec-row"><span class="spec-label">Height</span><span class="spec-value">3.75"</span></div>
+          <div class="spec-row"><span class="spec-label">DPI</span><span class="spec-value">300</span></div>
+          <div class="spec-row"><span class="spec-label">Pixels</span><span class="spec-value">2550 × 1125</span></div>
+          <div class="canva-size">Canva: 8.5 × 3.75 in custom size</div>
+        </div>
+
+        <div class="spec-card">
+          <h3>15oz Coffee Mug</h3>
+          <div class="spec-row"><span class="spec-label">Width</span><span class="spec-value">8.5"</span></div>
+          <div class="spec-row"><span class="spec-label">Height</span><span class="spec-value">4.5"</span></div>
+          <div class="spec-row"><span class="spec-label">DPI</span><span class="spec-value">300</span></div>
+          <div class="spec-row"><span class="spec-label">Pixels</span><span class="spec-value">2550 × 1350</span></div>
+          <div class="canva-size">Canva: 8.5 × 4.5 in custom size</div>
+        </div>
+
+        <div class="spec-card">
+          <h3>20oz Skinny Tumbler</h3>
+          <div class="spec-row"><span class="spec-label">Width</span><span class="spec-value">9.5"</span></div>
+          <div class="spec-row"><span class="spec-label">Height</span><span class="spec-value">8.5"</span></div>
+          <div class="spec-row"><span class="spec-label">DPI</span><span class="spec-value">300</span></div>
+          <div class="spec-row"><span class="spec-label">Pixels</span><span class="spec-value">2850 × 2550</span></div>
+          <div class="canva-size">Canva: 9.5 × 8.5 in custom size</div>
+        </div>
+
+        <div class="spec-card">
+          <h3>30oz Tumbler</h3>
+          <div class="spec-row"><span class="spec-label">Width</span><span class="spec-value">9.5"</span></div>
+          <div class="spec-row"><span class="spec-label">Height</span><span class="spec-value">8.25"</span></div>
+          <div class="spec-row"><span class="spec-label">DPI</span><span class="spec-value">300</span></div>
+          <div class="spec-row"><span class="spec-label">Pixels</span><span class="spec-value">2850 × 2475</span></div>
+          <div class="canva-size">Canva: 9.5 × 8.25 in custom size</div>
+        </div>
+
+        <div class="spec-card">
+          <h3>40oz Stanley-Style</h3>
+          <div class="spec-row"><span class="spec-label">Width</span><span class="spec-value">11"</span></div>
+          <div class="spec-row"><span class="spec-label">Height</span><span class="spec-value">9.5"</span></div>
+          <div class="spec-row"><span class="spec-label">DPI</span><span class="spec-value">300</span></div>
+          <div class="spec-row"><span class="spec-label">Pixels</span><span class="spec-value">3300 × 2850</span></div>
+          <div class="canva-size">Canva: 11 × 9.5 in custom size</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Apparel Specs -->
+    <div class="section">
+      <h2 class="section-title">Apparel — T-Shirt &amp; Garment Designs</h2>
+      <div class="spec-grid">
+
+        <div class="spec-card">
+          <h3>Adult Full Front</h3>
+          <div class="spec-row"><span class="spec-label">Width</span><span class="spec-value">12"</span></div>
+          <div class="spec-row"><span class="spec-label">Height</span><span class="spec-value">14"</span></div>
+          <div class="spec-row"><span class="spec-label">DPI</span><span class="spec-value">300</span></div>
+          <div class="spec-row"><span class="spec-label">Pixels</span><span class="spec-value">3600 × 4200</span></div>
+          <div class="canva-size">Canva: 12 × 14 in custom size</div>
+        </div>
+
+        <div class="spec-card">
+          <h3>Pocket Print</h3>
+          <div class="spec-row"><span class="spec-label">Width</span><span class="spec-value">4"</span></div>
+          <div class="spec-row"><span class="spec-label">Height</span><span class="spec-value">4"</span></div>
+          <div class="spec-row"><span class="spec-label">DPI</span><span class="spec-value">300</span></div>
+          <div class="spec-row"><span class="spec-label">Pixels</span><span class="spec-value">1200 × 1200</span></div>
+          <div class="canva-size">Canva: 4 × 4 in custom size</div>
+        </div>
+
+        <div class="spec-card">
+          <h3>Infant / Toddler</h3>
+          <div class="spec-row"><span class="spec-label">Width</span><span class="spec-value">8"</span></div>
+          <div class="spec-row"><span class="spec-label">Height</span><span class="spec-value">8"</span></div>
+          <div class="spec-row"><span class="spec-label">DPI</span><span class="spec-value">300</span></div>
+          <div class="spec-row"><span class="spec-label">Pixels</span><span class="spec-value">2400 × 2400</span></div>
+          <div class="canva-size">Canva: 8 × 8 in custom size</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Production Workflow -->
+    <div class="section">
+      <h2 class="section-title">Freepik + Canva Production Workflow</h2>
+      <div class="workflow">
+        <div class="workflow-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Pick a niche theme</h4>
+            <p>Check niche-tracker.md. Choose one theme per batch session (e.g. "Dog Mom Coffee").</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Pull 3–5 Freepik elements</h4>
+            <p>Download related vectors/illustrations. Save to a local "raw assets" folder per theme.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Open Canva with correct artboard size</h4>
+            <p>Use custom dimensions from the spec table above. Import Freepik assets as uploads.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Compose your design</h4>
+            <p>Layer elements, apply a consistent color palette, add typography. This is your creative value-add.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Create variants</h4>
+            <p>Duplicate the Canva page → swap color palette or text → instant new listing. Aim for 3 variants per base design.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Export PNG</h4>
+            <p>Download &rarr; PNG &rarr; check "Transparent background" &rarr; verify it opens correctly.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Create mockup thumbnail</h4>
+            <p>Use Canva's mockup feature or Smart Mockups. Your thumbnail must show the design ON the product — never the raw PNG.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Upload to Etsy</h4>
+            <p>Use listing-template.md for title, description, and tags. Aim for 13 tags per listing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Volume Multiplier -->
+    <div class="section">
+      <h2 class="section-title">Volume Multiplier — Listings from 1 Design</h2>
+      <table class="multiplier-table">
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>Action</th>
+            <th>Listings Generated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Color variants</td>
+            <td>1 design &times; 3 color palettes</td>
+            <td class="highlight">3 listings</td>
+          </tr>
+          <tr>
+            <td>Size variants</td>
+            <td>Same art for mug + tumbler</td>
+            <td class="highlight">2 listings</td>
+          </tr>
+          <tr>
+            <td>Text swaps</td>
+            <td>1 design &times; 5 occupations (Nurse, Teacher…)</td>
+            <td class="highlight">5 listings</td>
+          </tr>
+          <tr>
+            <td>Seasonal swap</td>
+            <td>Add Christmas/Halloween element to evergreen design</td>
+            <td class="highlight">+1 per season</td>
+          </tr>
+          <tr>
+            <td><strong>Combined</strong></td>
+            <td><strong>1 base design &times; 3 colors &times; 2 sizes &times; 5 text swaps</strong></td>
+            <td class="highlight"><strong>30 listings</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Canva Tips -->
+    <div class="section">
+      <h2 class="section-title">Canva Export Tips</h2>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>Export Settings</h3>
+          <div class="spec-row"><span class="spec-label">Format</span><span class="spec-value">PNG</span></div>
+          <div class="spec-row"><span class="spec-label">Transparent BG</span><span class="spec-value">Yes — always check</span></div>
+          <div class="spec-row"><span class="spec-label">Size</span><span class="spec-value">Set artboard at 300 DPI equivalent</span></div>
+        </div>
+        <div class="spec-card">
+          <h3>Canva Artboard Setup</h3>
+          <div class="spec-row"><span class="spec-label">Unit</span><span class="spec-value">Inches (change in settings)</span></div>
+          <div class="spec-row"><span class="spec-label">Custom Size</span><span class="spec-value">File &rarr; Custom size &rarr; enter inches</span></div>
+          <div class="spec-row"><span class="spec-label">Pro tip</span><span class="spec-value">Save each size as a template</span></div>
+        </div>
+        <div class="spec-card">
+          <h3>Quality Check Before Upload</h3>
+          <div class="spec-row"><span class="spec-label">Open PNG</span><span class="spec-value">Verify transparent (checkered bg)</span></div>
+          <div class="spec-row"><span class="spec-label">Zoom in</span><span class="spec-value">Check edges aren't blurry</span></div>
+          <div class="spec-row"><span class="spec-label">Colors</span><span class="spec-value">Preview on white &amp; dark backgrounds</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Design Specs Reference &mdash; Etsy PNG Sublimation Shop &bull; Updated April 2026
+  </footer>
+</body>
+</html>
